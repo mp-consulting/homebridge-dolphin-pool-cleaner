@@ -5,13 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.6] - 2026-12-03
 
 ### Fixed
 
 - **Sign-in with an email and password**: MyDolphin Plus 3.6 signs in with a code Maytronics emails and gives the accounts it creates a random password, so a configured `password` cannot work for most accounts. A refused password now says so, with Cognito's own reason (a disabled account or too many attempts read the same), and points to the setup wizard.
 - **Setup wizard**: a refused sign-in read "Invalid email or password", though the wizard asks for no password. It now says "Sign-in refused" with Cognito's reason, and to start again (a code session that expired or too many wrong codes).
 - **README**: the setup wizard asks for the email and a code (by email, SMS or an authenticator app), not a password; the manual configuration and the troubleshooting no longer suggest a password most accounts do not have.
+
+### Changed
+
+- **Dolphin cloud sign-in**: `@aws-sdk/client-cognito-identity-provider` 3.1171.0 (patch-level SDK updates).
+- **Settings page**: `@homebridge/plugin-ui-utils` 2.3.0.
+- **Robot connection**: `mqtt` 5.16.1.
+
+### Notes
+
+- Development dependencies: vitest 5.1.1, ESLint 10.15, typescript-eslint 8.73.0, `@types/node` 26.6.6, vite 8.3.8; `actions/setup-node` 7.1.0 in CI; a security policy (`SECURITY.md`).
 
 ## [1.1.5] - 2026-10-22
 
