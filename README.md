@@ -56,8 +56,8 @@ npm install -g @mp-consulting/homebridge-dolphin-pool-cleaner
 
 The plugin includes a custom UI wizard that guides you through:
 
-1. Enter your MyDolphin Plus email and password
-2. Complete OTP verification (if enabled on your account)
+1. Enter your MyDolphin Plus email
+2. Enter the verification code Maytronics sends you
 3. Your robot is automatically discovered
 4. Configure options and save
 
@@ -153,6 +153,9 @@ The plugin creates these HomeKit accessories for each robot:
 
 ### "Invalid email or password"
 
+- The MyDolphin Plus app signs in with a code Maytronics emails, and accounts made in the app have a random password
+  nobody knows: sign in with the setup wizard instead of putting `email` and `password` in the config
+- The message ends with Cognito's own reason: a disabled account or too many attempts read the same way
 - Verify credentials work in the official MyDolphin Plus app
 - Check for special characters that may need escaping
 - Ensure no extra spaces in email/password

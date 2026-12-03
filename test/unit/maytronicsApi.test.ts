@@ -9,6 +9,7 @@ import { createMockLogger } from '../mocks/index.js';
 import { createMockMqttClient } from '../mocks/mqtt.mock.js';
 import { MaytronicsAPI } from '../../src/api/maytronicsApi.js';
 import { AuthError, ErrorCode } from '../../src/utils/errors.js';
+import { invalidPasswordMessage } from '../../src/api/auth/authenticationManager.js';
 
 const cognitoSend = vi.fn();
 
@@ -111,7 +112,11 @@ describe('MaytronicsAPI', () => {
       });
 
       const [url, init] = requestTo('/mt-sso/aws/getToken/');
+      // The robot's serial only: MyDolphin Plus 3.6 sends no device_type.
+      expect([...(url as URL).searchParams.keys()]).toEqual(['sernum']);
       expect((url as URL).searchParams.get('sernum')).toBe('E3086OFG2M');
+      expect(init.method ?? 'GET').toBe('GET');
+      expect(init.body).toBeUndefined();
       expect(init.headers).toMatchObject({ Authorization: 'Bearer id-token', AppKey: expect.any(String) });
       expect(mqtt.connect).toHaveBeenCalledTimes(1);
       api.disconnect();
@@ -133,6 +138,8 @@ describe('MaytronicsAPI', () => {
 
       expect(error).toBeInstanceOf(AuthError);
       expect(error.code).toBe(ErrorCode.AUTH_INVALID_CREDENTIALS);
+      expect(error.message).toBe(invalidPasswordMessage('Incorrect username or password.'));
+      expect(error.message).toContain('may have no password');
     });
 
     it('should report an expired refresh token', async () => {
