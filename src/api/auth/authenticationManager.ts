@@ -43,7 +43,8 @@ interface AwsTokenData {
  * The message for a configured email and password Cognito refused, with Cognito's own reason.
  */
 export function invalidPasswordMessage(reason: string): string {
-  return `Invalid email or password (Cognito: ${reason}). An account made in the MyDolphin app may have no password: `
+  const cognito = reason.trim() ? ` (Cognito: ${reason.trim()})` : '';
+  return `Invalid email or password${cognito}. An account made in the MyDolphin app may have no password: `
     + 'sign in with the setup wizard in the plugin settings, which uses the code Maytronics emails.';
 }
 
@@ -272,10 +273,12 @@ export class AuthenticationManager {
   private async getAWSCredentials(): Promise<void> {
     try {
       const response = await this.httpClient.get<AwsTokenData>('/mt-sso/aws/getToken/', {
-        // MyDolphin Plus 3.6 sends no parameters and the backend takes the robot from the ID token; the serial
-        // number stays, so an account with several robots keeps getting this robot's credentials.
+        // MyDolphin Plus 3.6 (Android) sends no parameters and the backend takes the robot from the ID token. Both
+        // stay until a live account shows the backend does without them: an extra parameter is harmless, and the
+        // serial number keeps an account with several robots on this robot's credentials.
         params: {
           sernum: this.credentials.getSerialNumber(),
+          device_type: this.credentials.getDeviceType()?.toString(),
         },
         bearerToken: this.credentials.getCognitoToken(),
       });

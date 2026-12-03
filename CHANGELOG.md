@@ -10,8 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Sign-in with an email and password**: MyDolphin Plus 3.6 signs in with a code Maytronics emails and gives the accounts it creates a random password, so a configured `password` cannot work for most accounts. A refused password now says so, with Cognito's own reason (a disabled account or too many attempts read the same), and points to the setup wizard.
-- **AWS IoT credentials**: `getToken` no longer sends `device_type`, as MyDolphin Plus 3.6. It keeps `sernum`, so an account with several robots stays on the right one.
-- **README**: the setup wizard asks for the email and the code Maytronics sends, not a password.
+- **Setup wizard**: a refused sign-in read "Invalid email or password", though the wizard asks for no password. It now says "Sign-in refused" with Cognito's reason, and to start again (a code session that expired or too many wrong codes).
+- **README**: the setup wizard asks for the email and a code (by email, SMS or an authenticator app), not a password; the manual configuration and the troubleshooting no longer suggest a password most accounts do not have.
 
 ## [1.1.5] - 2026-10-22
 

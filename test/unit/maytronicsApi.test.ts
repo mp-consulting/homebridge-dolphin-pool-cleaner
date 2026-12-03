@@ -112,9 +112,9 @@ describe('MaytronicsAPI', () => {
       });
 
       const [url, init] = requestTo('/mt-sso/aws/getToken/');
-      // The robot's serial only: MyDolphin Plus 3.6 sends no device_type.
-      expect([...(url as URL).searchParams.keys()]).toEqual(['sernum']);
+      expect([...(url as URL).searchParams.keys()]).toEqual(['sernum', 'device_type']);
       expect((url as URL).searchParams.get('sernum')).toBe('E3086OFG2M');
+      expect((url as URL).searchParams.get('device_type')).toBe('62');
       expect(init.method ?? 'GET').toBe('GET');
       expect(init.body).toBeUndefined();
       expect(init.headers).toMatchObject({ Authorization: 'Bearer id-token', AppKey: expect.any(String) });
@@ -140,6 +140,11 @@ describe('MaytronicsAPI', () => {
       expect(error.code).toBe(ErrorCode.AUTH_INVALID_CREDENTIALS);
       expect(error.message).toBe(invalidPasswordMessage('Incorrect username or password.'));
       expect(error.message).toContain('may have no password');
+    });
+
+    it('should leave out an empty Cognito reason', () => {
+      expect(invalidPasswordMessage('')).toMatch(/^Invalid email or password\. An account/);
+      expect(invalidPasswordMessage('  ')).not.toContain('Cognito:');
     });
 
     it('should report an expired refresh token', async () => {

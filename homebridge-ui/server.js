@@ -94,8 +94,13 @@ class CognitoAuthService {
       return null;
     }
 
+    // The wizard asks for no password: here a refusal is a code session that expired or too many wrong codes.
+    if (response.__type.includes('NotAuthorizedException')) {
+      const reason = (response.message || '').trim();
+      return { success: false, error: `Sign-in refused${reason ? ` (Cognito: ${reason})` : ''}. Please start again.` };
+    }
+
     const errorMap = {
-      NotAuthorizedException: 'Invalid email or password',
       UserNotFoundException: 'User not found. Please check your email address.',
       UserNotConfirmedException: 'Please confirm your email address first',
       CodeMismatchException: 'Invalid verification code',
