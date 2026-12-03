@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Sign-in with an email and password**: MyDolphin Plus 3.6 signs in with a code Maytronics emails and gives the accounts it creates a random password, so a configured `password` cannot work for most accounts. A refused password now says so, with Cognito's own reason (a disabled account or too many attempts read the same), and points to the setup wizard.
+- **Setup wizard**: a refused sign-in read "Invalid email or password", though the wizard asks for no password. It now says "Sign-in refused" with Cognito's reason, and to start again (a code session that expired or too many wrong codes).
+- **README**: the setup wizard asks for the email and a code (by email, SMS or an authenticator app), not a password; the manual configuration and the troubleshooting no longer suggest a password most accounts do not have.
+
 ## [1.1.5] - 2026-10-22
 
 ### Changed

@@ -56,8 +56,8 @@ npm install -g @mp-consulting/homebridge-dolphin-pool-cleaner
 
 The plugin includes a custom UI wizard that guides you through:
 
-1. Enter your MyDolphin Plus email and password
-2. Complete OTP verification (if enabled on your account)
+1. Enter your MyDolphin Plus email
+2. Enter the verification code: by email, SMS or your authenticator app, depending on the account
 3. Your robot is automatically discovered
 4. Configure options and save
 
@@ -71,8 +71,7 @@ Add to your Homebridge `config.json`:
     {
       "platform": "DolphinPoolCleaner",
       "name": "Dolphin Pool Cleaner",
-      "email": "your@email.com",
-      "password": "yourpassword",
+      "refreshToken": "<saved by the setup wizard>",
       "pollingInterval": 60,
       "devices": [
         {
@@ -94,11 +93,11 @@ Add to your Homebridge `config.json`:
 |--------|----------|---------|-------------|
 | `platform` | Yes | - | Must be `DolphinPoolCleaner` |
 | `email` | No | - | MyDolphin Plus account email |
-| `password` | No* | - | MyDolphin Plus account password |
+| `password` | No* | - | Only for an account with a password of its own: accounts made in the MyDolphin Plus app have none (it signs in with a code) |
 | `refreshToken` | No* | - | Saved by the setup wizard; preferred over storing your password |
 | `pollingInterval` | No | 60 | Status poll interval in seconds (30-600) |
 
-\* Either `refreshToken` (set by the setup wizard) or `email` + `password` is required. The wizard is recommended: it never stores your password.
+\* Either `refreshToken` (set by the setup wizard) or `email` + `password` is required. Use the wizard: most accounts have no password (the MyDolphin Plus app signs in with a code), and it never stores one.
 
 ### Device Options
 
@@ -153,9 +152,10 @@ The plugin creates these HomeKit accessories for each robot:
 
 ### "Invalid email or password"
 
-- Verify credentials work in the official MyDolphin Plus app
-- Check for special characters that may need escaping
-- Ensure no extra spaces in email/password
+- The MyDolphin Plus app signs in with a code Maytronics emails, and accounts made in the app have a random password
+  nobody knows: sign in with the setup wizard instead of putting `email` and `password` in the config
+- The message ends with Cognito's own reason: a disabled account or too many attempts read the same way
+- If the account has a password of its own, check the email and password for typos and extra spaces
 
 ### "OTP required"
 

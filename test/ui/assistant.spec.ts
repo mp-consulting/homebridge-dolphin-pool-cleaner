@@ -113,7 +113,7 @@ describe('homebridge-ui Assistant routes', () => {
 
   it('describes the sign-in flow, wizard errors and robot states in its context', () => {
     expect(ASSISTANT_PLUGIN_NAME).toBe('@mp-consulting/homebridge-dolphin-pool-cleaner');
-    for (const fact of ['CUSTOM_AUTH', 'SMS_MFA', '5 minutes', 'Invalid email or password', 'Invalid verification code',
+    for (const fact of ['CUSTOM_AUTH', 'SMS_MFA', '5 minutes', 'Sign-in refused', 'Invalid email or password', 'Invalid verification code',
       'refresh token', 'eu-west-1', 'notConnected', '"pollingInterval"']) {
       expect(DOLPHIN_AI_CONTEXT).toContain(fact);
     }
